@@ -32,6 +32,8 @@ jobs:
     enabled: null
     createdAt: '2023-08-22 10:43:20'
     author: jrohit+e2e@prophecy.io
+    models: []
+    sqlProjects: []
 gemContainer:
   languageVersion: ''
   gemLibsVersion: ''
@@ -44,11 +46,13 @@ functions:
   udafs: {}
   expressions: {}
   airflowFunctions: {}
+  businessRules: {}
 subgraphs: {}
 sqlModels:
   .prophecy/metadata/sqlmodels/stg_orders:
     name: stg_orders
     schema:
+      entityType: ''
       providerType: Databricks
       fields:
       - name: order_id
@@ -79,6 +83,7 @@ sqlModels:
   .prophecy/metadata/sqlmodels/orders:
     name: orders
     schema:
+      entityType: ''
       providerType: Databricks
       fields:
       - name: order_id
@@ -125,6 +130,7 @@ sqlModels:
   .prophecy/metadata/sqlmodels/customers:
     name: customers
     schema:
+      entityType: ''
       providerType: Databricks
       fields:
       - name: customer_id
@@ -165,6 +171,7 @@ sqlModels:
   .prophecy/metadata/sqlmodels/Redshift_enhanced_experience_2:
     name: Redshift_enhanced_experience_2
     schema:
+      entityType: ''
       providerType: Databricks
       fields:
       - name: number_of_orders
@@ -197,6 +204,7 @@ sqlModels:
   .prophecy/metadata/sqlmodels/stg_payments:
     name: stg_payments
     schema:
+      entityType: ''
       providerType: Databricks
       fields:
       - name: payment_id
@@ -227,6 +235,7 @@ sqlModels:
   .prophecy/metadata/sqlmodels/customModel:
     name: customModel
     schema:
+      entityType: ''
       providerType: Databricks
       fields:
       - name: listid
@@ -268,6 +277,7 @@ sqlModels:
   .prophecy/metadata/sqlmodels/stg_customers:
     name: stg_customers
     schema:
+      entityType: ''
       providerType: Databricks
       fields:
       - name: customer_id
@@ -295,6 +305,7 @@ sqlModels:
   .prophecy/metadata/sqlmodels/Redshift_enhanced_experience_1:
     name: Redshift_enhanced_experience_1
     schema:
+      entityType: ''
       providerType: Databricks
       fields:
       - name: first_name
@@ -357,6 +368,7 @@ sqlModels:
   .prophecy/metadata/sqlmodels/newmodel:
     name: newmodel
     schema:
+      entityType: ''
       providerType: Databricks
       fields:
       - name: listid
@@ -424,7 +436,8 @@ sqlSeeds:
   .prophecy/metadata/sqlseeds/ramdomseed:
     name: ramdomseed
     schema:
-      providerType: Databricks
+      entityType: ''
+      providerType: BigQuery
       fields:
       - name: id
         dataType:
@@ -443,7 +456,8 @@ sqlSeeds:
   .prophecy/metadata/sqlseeds/raw_customers:
     name: raw_customers
     schema:
-      providerType: Databricks
+      entityType: ''
+      providerType: BigQuery
       fields:
       - name: id
         dataType:
@@ -462,7 +476,8 @@ sqlSeeds:
   .prophecy/metadata/sqlseeds/raw_orders:
     name: raw_orders
     schema:
-      providerType: Databricks
+      entityType: ''
+      providerType: BigQuery
       fields:
       - name: id
         dataType:
@@ -484,7 +499,8 @@ sqlSeeds:
   .prophecy/metadata/sqlseeds/raw_payments:
     name: raw_payments
     schema:
-      providerType: Databricks
+      entityType: ''
+      providerType: BigQuery
       fields:
       - name: id
         dataType:
@@ -514,60 +530,17 @@ sqlSources:
     tables:
     - name: customers
       schema:
-        providerType: databricks
-        fields:
-        - name: customer_id
-          dataType:
-            type: Integer
-        - name: first_name
-          dataType:
-            type: String
-        - name: last_name
-          dataType:
-            type: String
-        - name: first_order
-          dataType:
-            type: Date
-        - name: most_recent_order
-          dataType:
-            type: Date
-        - name: number_of_orders
-          dataType:
-            type: Bigint
-        - name: customer_lifetime_value
-          dataType:
-            type: Bigint
+        entityType: ''
+        providerType: bigquery
+        fields: []
       description: null
       author: jrohit+e2e@prophecy.io
       createdAt: '2023-08-14 11:02:09'
     - name: listing
       schema:
-        providerType: databricks
-        fields:
-        - name: listid
-          dataType:
-            type: Integer
-        - name: sellerid
-          dataType:
-            type: Integer
-        - name: eventid
-          dataType:
-            type: Integer
-        - name: dateid
-          dataType:
-            type: SmallInt
-        - name: numtickets
-          dataType:
-            type: SmallInt
-        - name: priceperticket
-          dataType:
-            type: Decimal
-        - name: totalprice
-          dataType:
-            type: Decimal
-        - name: listtime
-          dataType:
-            type: Timestamp
+        entityType: ''
+        providerType: bigquery
+        fields: []
       description: null
       author: jrohit+e2e@prophecy.io
       createdAt: '2023-08-14 11:08:51'
@@ -581,32 +554,9 @@ sqlSources:
     tables:
     - name: listing
       schema:
-        providerType: databricks
-        fields:
-        - name: listid
-          dataType:
-            type: Integer
-        - name: sellerid
-          dataType:
-            type: Integer
-        - name: eventid
-          dataType:
-            type: Integer
-        - name: dateid
-          dataType:
-            type: SmallInt
-        - name: numtickets
-          dataType:
-            type: SmallInt
-        - name: priceperticket
-          dataType:
-            type: Decimal
-        - name: totalprice
-          dataType:
-            type: Decimal
-        - name: listtime
-          dataType:
-            type: Timestamp
+        entityType: ''
+        providerType: bigquery
+        fields: []
       description: This dataset is a comprehensive representation of the listings
         available on the platform, including the seller ID, event ID, date ID, number
         of tickets, price per ticket, total price, and listing time. This data is
@@ -625,32 +575,9 @@ sqlSources:
     tables:
     - name: customer
       schema:
-        providerType: databricks
-        fields:
-        - name: c_custkey
-          dataType:
-            type: Bigint
-        - name: c_name
-          dataType:
-            type: String
-        - name: c_address
-          dataType:
-            type: String
-        - name: c_nationkey
-          dataType:
-            type: Integer
-        - name: c_phone
-          dataType:
-            type: String
-        - name: c_acctbal
-          dataType:
-            type: Decimal
-        - name: c_mktsegment
-          dataType:
-            type: String
-        - name: c_comment
-          dataType:
-            type: String
+        entityType: ''
+        providerType: bigquery
+        fields: []
       description: null
       author: jrohit+e2e@prophecy.io
       createdAt: '2023-08-14 11:02:43'
@@ -665,3 +592,4 @@ projectDependencies: {}
 flags:
   shouldAddDefaultDependenciesIfAbsent: true
 pipelineConfigurations: {}
+projectConfigurations: {}
